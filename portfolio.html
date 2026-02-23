@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subhashini Panitini – Salesforce Developer & Administrator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand:        #b0e0e6;
+    --brand-dark:   #7abfc8;
+    --brand-deeper: #3a8a96;
+    --brand-darkest:#1d5c65;
+    --brand-pale:   #e8f8fa;
+    --brand-light:  #d0eff3;
+    --white:        #FFFFFF;
+    --off-white:    #f4fcfd;
+    --text:         #0f2f33;
+    --muted:        #4a7a80;
+    --border:       #ccedf1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--text); font-family: 'Nunito', sans-serif; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.1rem 5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--brand-darkest);
+  }
+  .nav-logo {
+    font-family: 'Inter', sans-serif; font-size: 1.25rem; font-weight: 800;
+    color: var(--brand); letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(176,224,230,0.5); text-decoration: none;
+    font-size: 0.83rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--brand); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--brand-darkest);
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    align-items: center; padding: 9rem 5rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-ring {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(176,224,230,0.08);
+  }
+  .r1 { width: 500px; height: 500px; right: 80px;  top: 50%; transform: translateY(-50%); }
+  .r2 { width: 700px; height: 700px; right: -20px; top: 50%; transform: translateY(-50%); }
+  .r3 { width: 900px; height: 900px; right:-120px; top: 50%; transform: translateY(-50%); }
+
+  .hero-left { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(176,224,230,0.1);
+    border: 1px solid rgba(176,224,230,0.25);
+    padding: 0.42rem 1rem; border-radius: 3px;
+    color: var(--brand);
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 2rem; animation: fadeUp 0.5s ease both;
+  }
+  .live { width: 7px; height: 7px; background: var(--brand); border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+
+  h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 800; line-height: 1.1; color: var(--white);
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  h1 .name-line { display: block; color: var(--brand); }
+
+  .hero-sub {
+    margin-top: 1.8rem; font-size: 1.05rem;
+    color: rgba(176,224,230,0.55); line-height: 1.85; max-width: 500px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2.2rem; animation: fadeUp 0.6s ease 0.3s both; }
+  .badge {
+    padding: 0.38rem 0.9rem;
+    background: rgba(176,224,230,0.1); border: 1px solid rgba(176,224,230,0.25);
+    color: var(--brand); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.07em; border-radius: 3px;
+  }
+  .hero-cta { display: flex; gap: 1rem; margin-top: 2.8rem; animation: fadeUp 0.6s ease 0.4s both; }
+  .btn { padding: 0.9rem 2.2rem; font-family: 'Nunito', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.07em; text-decoration: none; transition: all 0.25s; display: inline-block; border-radius: 4px; }
+  .btn-solid { background: var(--brand); color: var(--brand-darkest); }
+  .btn-solid:hover { background: var(--brand-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(176,224,230,0.25); }
+  .btn-ghost { border: 2px solid rgba(176,224,230,0.25); color: rgba(176,224,230,0.75); }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+
+  .hero-right { position: relative; z-index: 1; display: flex; justify-content: center; }
+  .glance-card {
+    background: rgba(176,224,230,0.07); border: 1px solid rgba(176,224,230,0.15);
+    border-radius: 12px; padding: 2.5rem; width: 300px; backdrop-filter: blur(6px);
+  }
+  .glance-title { font-size: 0.73rem; font-weight: 800; color: rgba(176,224,230,0.4); letter-spacing: 0.2em; text-transform: uppercase; padding-bottom: 1rem; margin-bottom: 0.5rem; border-bottom: 1px solid rgba(176,224,230,0.12); }
+  .g-row { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0; border-bottom: 1px solid rgba(176,224,230,0.08); }
+  .g-row:last-child { border-bottom: none; }
+  .g-label { font-size: 0.8rem; color: rgba(176,224,230,0.45); font-weight: 600; }
+  .g-val { font-family: 'Inter', sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--brand); }
+  .g-val-sm { font-size: 0.85rem; color: rgba(176,224,230,0.65); font-weight: 600; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SHARED ── */
+  section { padding: 6.5rem 5rem; }
+  .sec-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brand-deeper); margin-bottom: 0.5rem; }
+  .sec-title { font-family: 'Inter', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 3rem; color: var(--text); }
+  .sec-title span { color: var(--brand-deeper); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--off-white); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6rem; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 1rem; font-size: 1rem; }
+  .astats { display: flex; gap: 1.5rem; margin-top: 2.5rem; }
+  .astat { flex: 1; text-align: center; padding: 1.4rem 0.8rem; background: var(--white); border-radius: 8px; border-top: 3px solid var(--brand); box-shadow: 0 2px 14px rgba(176,224,230,0.3); }
+  .astat-num { font-family: 'Inter', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--brand-deeper); }
+  .astat-lbl { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.2rem; }
+  .skills-cloud { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .stag { padding: 0.45rem 1rem; border-radius: 4px; font-size: 0.81rem; font-weight: 600; background: var(--white); color: var(--brand-deeper); border: 1px solid var(--brand-light); transition: all 0.2s; cursor: default; }
+  .stag:hover { background: var(--brand); color: var(--text); border-color: var(--brand); transform: translateY(-1px); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--white); }
+  .timeline { position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--brand-deeper), var(--brand-pale)); }
+  .tl-item { padding-left: 3rem; padding-bottom: 3.5rem; position: relative; opacity: 0; transform: translateX(-16px); transition: all 0.5s ease; }
+  .tl-item.vis { opacity: 1; transform: translateX(0); }
+  .tl-item::before { content: ''; position: absolute; left: -6px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--brand-dark); }
+  .tl-date { font-size: 0.76rem; font-weight: 800; color: var(--brand-deeper); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .tl-role { font-family: 'Inter', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--text); }
+  .tl-co { font-size: 0.88rem; color: var(--muted); margin: 0.2rem 0 1.2rem; font-weight: 600; }
+  .tl-tasks { list-style: none; }
+  .tl-tasks li { font-size: 0.92rem; color: var(--muted); padding: 0.3rem 0 0.3rem 1.3rem; position: relative; line-height: 1.65; }
+  .tl-tasks li::before { content: ''; position: absolute; left: 0; top: 0.7rem; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-dark); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--brand-darkest); }
+  #projects .sec-label { color: rgba(176,224,230,0.45); }
+  #projects .sec-title { color: var(--white); }
+  #projects .sec-title span { color: var(--brand); }
+  .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .pcard { background: rgba(176,224,230,0.06); border: 1px solid rgba(176,224,230,0.12); border-radius: 10px; padding: 2rem; transition: all 0.3s; opacity: 0; transform: translateY(20px); }
+  .pcard.vis { opacity: 1; transform: translateY(0); }
+  .pcard:hover { background: rgba(176,224,230,0.11); border-color: rgba(176,224,230,0.3); transform: translateY(-5px); }
+  .pnum { font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 800; color: rgba(176,224,230,0.2); letter-spacing: 0.2em; margin-bottom: 1rem; }
+  .ptitle { font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--brand); margin-bottom: 0.7rem; }
+  .pdesc { font-size: 0.87rem; color: rgba(176,224,230,0.5); line-height: 1.75; }
+  .ptags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.3rem; }
+  .ptag { font-size: 0.71rem; font-weight: 700; padding: 0.24rem 0.65rem; border-radius: 3px; background: rgba(176,224,230,0.08); color: rgba(176,224,230,0.65); border: 1px solid rgba(176,224,230,0.15); }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--off-white); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+  .ccard { background: var(--white); border-radius: 10px; padding: 1.6rem; display: flex; gap: 1.2rem; align-items: flex-start; border-left: 4px solid var(--brand); box-shadow: 0 2px 14px rgba(176,224,230,0.3); transition: all 0.3s; opacity: 0; transform: translateY(16px); }
+  .ccard.vis { opacity: 1; transform: translateY(0); }
+  .ccard:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(176,224,230,0.45); }
+  .cicon { font-size: 1.7rem; }
+  .cname { font-family: 'Inter', sans-serif; font-size: 0.97rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+  .cdate { font-size: 0.76rem; font-weight: 700; color: var(--brand-deeper); letter-spacing: 0.08em; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--white); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .ecard { background: var(--brand-pale); border-radius: 10px; padding: 2rem; border-top: 4px solid var(--brand); transition: all 0.3s; opacity: 0; transform: translateY(16px); }
+  .ecard.vis { opacity: 1; transform: translateY(0); }
+  .ecard:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(176,224,230,0.4); }
+  .edeg { font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--brand-darkest); }
+  .esco { font-size: 0.87rem; font-weight: 700; color: var(--brand-deeper); margin: 0.4rem 0 0.2rem; }
+  .eper { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+  .efoc { font-size: 0.83rem; color: var(--muted); margin-top: 0.6rem; font-style: italic; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--brand-darkest); text-align: center; padding: 7rem 5rem; }
+  #contact .sec-label { color: rgba(176,224,230,0.4); }
+  #contact .sec-title { color: var(--white); }
+  #contact .sec-title span { color: var(--brand); }
+  .csub { color: rgba(176,224,230,0.5); max-width: 500px; margin: 0 auto 3rem; line-height: 1.85; }
+  .clinks { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+  .clink { display: inline-flex; align-items: center; gap: 0.6rem; padding: 1rem 1.8rem; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: all 0.25s; }
+  .cl-fill { background: var(--brand); color: var(--brand-darkest); }
+  .cl-fill:hover { background: var(--brand-light); transform: translateY(-2px); }
+  .cl-out { border: 2px solid rgba(176,224,230,0.22); color: rgba(176,224,230,0.7); }
+  .cl-out:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-2px); }
+  .cloc { color: rgba(176,224,230,0.25); font-size: 0.83rem; margin-top: 2.5rem; }
+
+  footer { background: #0d3338; text-align: center; padding: 1.5rem; color: rgba(176,224,230,0.2); font-size: 0.8rem; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
+    .hero-right { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .astats { gap: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Subhashini Panitini</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ring r1"></div>
+  <div class="hero-ring r2"></div>
+  <div class="hero-ring r3"></div>
+  <div class="hero-left">
+    <div class="hero-tag"><span class="live"></span> Open to Opportunities</div>
+    <h1>
+      Salesforce<br>
+      Developer &<br>
+      <span class="name-line">Subhashini Panitini</span>
+    </h1>
+    <p class="hero-sub">Certified Salesforce Platform Developer, Administrator & Agentforce Specialist — building intelligent, automated cloud solutions that drive real business results.</p>
+    <div class="hero-badges">
+      <span class="badge">Platform Developer I</span>
+      <span class="badge">Administrator</span>
+      <span class="badge">Agentforce Specialist</span>
+      <span class="badge">AI Associate</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-solid">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="glance-card">
+      <div class="glance-title">At a Glance</div>
+      <div class="g-row"><span class="g-label">Certifications</span><span class="g-val">5</span></div>
+      <div class="g-row"><span class="g-label">Years Experience</span><span class="g-val">2+</span></div>
+      <div class="g-row"><span class="g-label">Projects</span><span class="g-val">6+</span></div>
+      <div class="g-row"><span class="g-label">Languages</span><span class="g-val">3</span></div>
+      <div class="g-row"><span class="g-label">Location</span><span class="g-val-sm">Bochum, DE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">Who I Am</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="sec-title">Salesforce Expert &<br><span>Problem Solver</span></h2>
+      <p>I'm a certified Salesforce Developer and Administrator based in Bochum, Germany, passionate about building scalable, automated, and AI-enhanced business solutions on the Salesforce platform.</p>
+      <p>With hands-on expertise in Sales Cloud, Service Cloud, Apex, Lightning Web Components, and Salesforce Flows — plus cutting-edge experience with Agentforce AI agents — I bridge technical depth with real business outcomes.</p>
+      <p>My background combines a B.Sc. in Computer Science, an MBA in Marketing & HR, and focused Salesforce professional training, giving me both technical precision and strategic business acumen.</p>
+      <div class="astats">
+        <div class="astat"><div class="astat-num">5</div><div class="astat-lbl">Certifications</div></div>
+        <div class="astat"><div class="astat-num">2+</div><div class="astat-lbl">Years</div></div>
+        <div class="astat"><div class="astat-num">3</div><div class="astat-lbl">Languages</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sec-label">Core Skills</div>
+      <h3 style="font-family:'Inter',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:1.5rem;color:var(--text)">Technologies & Tools</h3>
+      <div class="skills-cloud">
+        <span class="stag">Salesforce Sales Cloud</span>
+        <span class="stag">Salesforce Service Cloud</span>
+        <span class="stag">Apex Development</span>
+        <span class="stag">Lightning Web Components</span>
+        <span class="stag">Visualforce</span>
+        <span class="stag">Salesforce Flows</span>
+        <span class="stag">Agentforce / AI Agents</span>
+        <span class="stag">Data Security</span>
+        <span class="stag">Salesforce Data Loader</span>
+        <span class="stag">Project Management</span>
+        <span class="stag">Java</span>
+        <span class="stag">Agile Methods</span>
+        <span class="stag">MS Office</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Career Journey</div>
+  <h2 class="sec-title">Professional <span>Experience</span></h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">Nov 2023 – Oct 2024</div>
+      <div class="tl-role">Salesforce Consultant</div>
+      <div class="tl-co">DCI Digital Career Institute GmbH — Weiterbildung</div>
+      <ul class="tl-tasks">
+        <li>Implemented end-to-end projects in Sales Cloud and Service Cloud, translating business requirements into fully functional Salesforce solutions.</li>
+        <li>Configured and automated complex business processes using Salesforce Flows, significantly reducing manual workload across teams.</li>
+        <li>Supported data analysis and project management activities, ensuring data quality and on-time delivery of milestones.</li>
+        <li>Applied agile methodologies including sprint planning, daily standups, and retrospective reviews.</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">Jun 2024 – Jul 2024</div>
+      <div class="tl-role">Salesforce Developer Intern</div>
+      <div class="tl-co">iLearnings Career and Consulting Pvt. Ltd</div>
+      <ul class="tl-tasks">
+        <li>Developed and administered Salesforce solutions using Apex, Lightning Web Components, and Salesforce Flows.</li>
+        <li>Designed solution architecture, automations, and business process optimizations for client requirements.</li>
+        <li>Solved complex technical challenges through collaborative work with cross-functional, interdisciplinary teams.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-label">What I've Built</div>
+  <h2 class="sec-title">Featured <span>Projects</span></h2>
+  <div class="proj-grid">
+    <div class="pcard">
+      <div class="pnum">01</div>
+      <div class="ptitle">Sales Cloud Automation Suite</div>
+      <p class="pdesc">Automated the full lead-to-opportunity pipeline with Flow-based routing and Apex triggers for real-time data validation and business rules enforcement.</p>
+      <div class="ptags"><span class="ptag">Sales Cloud</span><span class="ptag">Apex</span><span class="ptag">Flows</span><span class="ptag">Dashboards</span></div>
+    </div>
+    <div class="pcard">
+      <div class="pnum">02</div>
+      <div class="ptitle">Service Cloud Case Management</div>
+      <p class="pdesc">Built a custom case management system with LWC workspace enhancements, omni-channel routing, and automated SLA escalation processes.</p>
+      <div class="ptags"><span class="ptag">Service Cloud</span><span class="ptag">LWC</span><span class="ptag">Omni-Channel</span></div>
+    </div>
+    <div class="pcard">
+      <div class="pnum">03</div>
+      <div class="ptitle">Agentforce AI Agent</div>
+      <p class="pdesc">Developed Salesforce AI agents using Agentforce — enabling intelligent automation of customer interactions, intent detection, and dynamic action execution.</p>
+      <div class="ptags"><span class="ptag">Agentforce</span><span class="ptag">Einstein AI</span><span class="ptag">Flows</span></div>
+    </div>
+    <div class="pcard">
+      <div class="pnum">04</div>
+      <div class="ptitle">LWC Component Library</div>
+      <p class="pdesc">Created a suite of reusable Lightning Web Components for dashboards, data entry forms, and UI enhancements — improving developer productivity across the org.</p>
+      <div class="ptags"><span class="ptag">LWC</span><span class="ptag">JavaScript</span><span class="ptag">Apex</span></div>
+    </div>
+    <div class="pcard">
+      <div class="pnum">05</div>
+      <div class="ptitle">Data Security Architecture</div>
+      <p class="pdesc">Implemented role hierarchies, profiles, permission sets, and sharing rules to ensure compliant, role-based data access across a large Salesforce org.</p>
+      <div class="ptags"><span class="ptag">Data Security</span><span class="ptag">Profiles</span><span class="ptag">Permission Sets</span></div>
+    </div>
+    <div class="pcard">
+      <div class="pnum">06</div>
+      <div class="ptitle">Business Process Automation</div>
+      <p class="pdesc">Replaced legacy workflows with scalable Flow Builder automations including approval processes, scheduled flows, and complex multi-step decision logic.</p>
+      <div class="ptags"><span class="ptag">Flow Builder</span><span class="ptag">Approvals</span><span class="ptag">Data Loader</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec-label">Credentials</div>
+  <h2 class="sec-title">Salesforce <span>Certifications</span></h2>
+  <div class="certs-grid">
+    <div class="ccard"><div class="cicon">🏅</div><div><div class="cname">Salesforce Certified Platform Developer I</div><div class="cdate">June 2023</div></div></div>
+    <div class="ccard"><div class="cicon">🏅</div><div><div class="cname">Salesforce Certified Administrator (SCA)</div><div class="cdate">August 2024</div></div></div>
+    <div class="ccard"><div class="cicon">🤖</div><div><div class="cname">Salesforce Certified Agentforce Specialist</div><div class="cdate">December 2025</div></div></div>
+    <div class="ccard"><div class="cicon">✨</div><div><div class="cname">Salesforce AI Associate</div><div class="cdate">March 2025</div></div></div>
+    <div class="ccard"><div class="cicon">☕</div><div><div class="cname">Java Certificate — HackerRank</div><div class="cdate">February 2022</div></div></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-label">Academic Background</div>
+  <h2 class="sec-title">Education & <span>Training</span></h2>
+  <div class="edu-grid">
+    <div class="ecard">
+      <div class="edeg">Salesforce Admin / Consultant Weiterbildung</div>
+      <div class="esco">Digital Career Institute (DCI) GmbH</div>
+      <div class="eper">Nov 2023 – Aug 2024 · Bochum, Germany</div>
+      <div class="efoc">Focus: Salesforce Consulting & Administration</div>
+    </div>
+    <div class="ecard">
+      <div class="edeg">Master of Business Administration (MBA)</div>
+      <div class="esco">Osmania University | India</div>
+      <div class="eper">Jun 2004 – Jun 2006</div>
+      <div class="efoc">Focus: Marketing & Human Resources</div>
+    </div>
+    <div class="ecard">
+      <div class="edeg">B.Sc. in Computer Science</div>
+      <div class="esco">Andhra University | India</div>
+      <div class="eper">Jun 2001 – Mar 2004</div>
+      <div class="efoc">Focus: Computer Science & Electronics</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Let's Connect</div>
+  <h2 class="sec-title">Get In <span>Touch</span></h2>
+  <p class="csub">I'm open to Salesforce opportunities, consulting projects, and collaborations. Whether you need a developer, administrator, or AI agent specialist — I'd love to hear from you.</p>
+  <div class="clinks">
+    <a href="mailto:subbu.panitini@gmail.com" class="clink cl-fill">✉ subbu.panitini@gmail.com</a>
+    <a href="tel:015124862948" class="clink cl-out">📱 015124862948</a>
+    <a href="https://linkedin.com/in/subhashini-panitini" target="_blank" class="clink cl-out">in LinkedIn</a>
+  </div>
+  <p class="cloc">📍 Bochum, Germany &nbsp;·&nbsp; English · German (B1) · Telugu</p>
+</section>
+
+<footer>© 2025 Subhashini Panitini — Salesforce Developer & Administrator</footer>
+
+<script>
+  const obs = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.tl-item, .pcard, .ccard, .ecard').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
